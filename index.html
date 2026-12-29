@@ -1,36 +1,43 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BestZ · CaseMind 多智能体科研平台</title>
 <style>
-*{box-sizing:border-box;margin:0}body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff;min-height:100vh;background:radial-gradient(900px 600px at 15% 10%,#2b5cff66,transparent),radial-gradient(800px 600px at 85% 20%,#00c2a866,transparent),radial-gradient(700px 700px at 50% 100%,#7b2ff766,transparent),#0a0e1a;padding:28px 18px 60px}
-.wrap{max-width:980px;margin:auto}
-.glass{background:rgba(255,255,255,.10);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.35);border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 50px rgba(0,0,0,.35)}
-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-radius:999px;position:sticky;top:14px;z-index:5}
-nav b{font-size:20px;letter-spacing:.5px}nav span{opacity:.85;font-size:14px}
-.hero{text-align:center;padding:70px 26px 56px;margin-top:26px}
-.hero h1{font-size:clamp(44px,9vw,84px);line-height:1.05}.hero p{margin-top:18px;font-size:clamp(16px,3vw,21px);opacity:.9;line-height:1.7}
-.pill{display:inline-block;padding:10px 22px;border-radius:999px;margin-top:26px;font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-.stat{padding:24px;text-align:center}.stat b{font-size:36px;display:block}.stat span{opacity:.85}
-section{padding:34px 30px;margin-top:22px}h2{font-size:30px;margin-bottom:8px}.sub{opacity:.85;margin-bottom:22px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{padding:22px;border-radius:22px;transition:.25s}.card:hover{transform:translateY(-4px);background:rgba(255,255,255,.16)}
-.card h3{margin-bottom:10px;font-size:19px}.card p{opacity:.88;line-height:1.7;font-size:15px}
-.num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;margin-bottom:14px}
-.ev{padding:16px 20px;border-radius:18px;margin-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.ev b{color:#9fd8ff}footer{text-align:center;opacity:.65;margin-top:34px;font-size:14px}
-@media(max-width:640px){.stats{grid-template-columns:1fr}section{padding:26px 20px}}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#e8ecf3;min-height:100vh;background:radial-gradient(820px 520px at 12% 8%,rgba(96,125,180,.28),transparent),radial-gradient(720px 520px at 88% 18%,rgba(94,150,140,.22),transparent),radial-gradient(640px 640px at 50% 105%,rgba(120,105,160,.20),transparent),#10141d;padding:24px 18px 52px}
+.wrap{max-width:960px;margin:auto}
+.glass{background:rgba(255,255,255,.07);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 38px rgba(0,0,0,.28)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-radius:16px;position:sticky;top:12px;z-index:5}
+nav b{font-size:18px;letter-spacing:.3px}nav span{opacity:.68;font-size:13px}
+.hero{padding:58px 34px 46px;margin-top:20px;border-radius:20px}
+.hero .tag{font-size:13px;letter-spacing:.12em;opacity:.62;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,7.5vw,68px);line-height:1.12;margin-top:14px;font-weight:700}
+.hero p{margin-top:16px;font-size:16px;opacity:.78;line-height:1.75;max-width:620px}
+.pill{display:inline-block;padding:8px 16px;border-radius:10px;margin-top:24px;font-size:14px;font-weight:600;background:rgba(255,255,255,.10)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.stat{padding:20px 22px;border-radius:14px}.stat b{font-size:34px;display:block;line-height:1.1}.stat span{opacity:.62;font-size:13px}
+section{padding:30px 30px 32px;margin-top:14px;border-radius:18px}
+h2{font-size:26px;margin-bottom:6px}.sub{opacity:.66;margin-bottom:20px;line-height:1.7;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{padding:20px;border-radius:12px;transition:.2s}.card:hover{transform:translateY(-3px);background:rgba(255,255,255,.10)}
+.card h3{margin:12px 0 8px;font-size:17px}.card p{opacity:.76;line-height:1.7;font-size:14px}
+.ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.09)}
+.ico svg{width:18px;height:18px;stroke:#c9d6ea;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ev{padding:14px 18px;border-radius:11px;margin-top:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px}
+.ev b{color:#a9c6e8;font-weight:600}.ev .meta{opacity:.58;font-size:13px}
+.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(140,190,170,.16);color:#b7dccb}
+footer{text-align:center;opacity:.5;margin-top:28px;font-size:13px}
+@media(max-width:640px){.stats{grid-template-columns:1fr}.hero{padding:40px 22px 34px}section{padding:24px 20px}}
 </style></head><body><div class="wrap">
 <nav class="glass"><b>BestZ</b><span>CaseMind 多智能体科研平台</span></nav>
-<header class="hero glass"><h1>多篇文献，<br>一份报告。</h1><p>上传 3 到 10 份带文字的 PDF，输入研究问题并可指定比较范围，<br>生成带出处的报告，每条结论都能回到原文逐项核对。</p><span class="pill glass">文献整理助手</span></header>
-<div class="stats"><div class="stat glass"><b>3–10</b><span>份文献</span></div><div class="stat glass"><b>32</b><span>条证据（样例）</span></div><div class="stat glass"><b>100%</b><span>关联原文出处</span></div></div>
+<header class="hero glass"><div class="tag">文献整理助手</div><h1>多篇文献，<br>一份报告。</h1><p>上传 3 到 10 份带文字的 PDF，输入研究问题并可指定比较范围，生成带出处的报告，每条结论都能回到原文逐项核对。</p><span class="pill">3–10 份 PDF · 结论带出处</span></header>
+<div class="stats"><div class="stat glass"><b>3–10</b><span>份文献，一次放入</span></div><div class="stat glass"><b>32</b><span>条证据（样例实测）</span></div><div class="stat glass"><b>100%</b><span>关联原文出处</span></div></div>
 <section class="glass"><h2>使用流程</h2><p class="sub">三步拿到一份带出处的报告。</p><div class="grid">
-<div class="card glass"><div class="num glass">1</div><h3>放入文件</h3><p>把 3 到 10 份带文字的 PDF 拖到上传区。没有准备文件？可以先用内置样例熟悉操作。</p></div>
-<div class="card glass"><div class="num glass">2</div><h3>输入需求</h3><p>用一句话说清需求，还可以指定比较范围，例如只看研究方法。填写后点击“开始分析”。</p></div>
-<div class="card glass"><div class="num glass">3</div><h3>查看分析结果</h3><p>先看总览，再查看每篇文献的档案和对照表。想确认某句话的依据，展开它下面的证据列表。</p></div>
+<div class="card glass"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div><h3>放入文件</h3><p>把 3 到 10 份带文字的 PDF 拖到上传区。没有准备文件？可以先用内置样例熟悉操作。</p></div>
+<div class="card glass"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.8-3.8"/></svg></div><h3>输入需求</h3><p>用一句话说清需求，还可以指定比较范围，例如只看研究方法。填写后点击“开始分析”。</p></div>
+<div class="card glass"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></svg></div><h3>查看分析结果</h3><p>先看总览，再查看每篇文献的档案和对照表。想确认某句话的依据，展开它下面的证据列表。</p></div>
 </div></section>
 <section class="glass"><h2>原文回查</h2><p class="sub">点一条记录，就能看到原句。点击证据编号，查看文件、页码和高亮原句。</p>
-<div class="ev glass"><span><b>E01</b>　文献 A · 研究方法</span><span>第 4 页 · 高亮原句</span></div>
-<div class="ev glass"><span><b>E02</b>　文献 B · 核心发现</span><span>第 7 页 · 高亮原句</span></div>
-<div class="ev glass"><span><b>E03</b>　文献 C · 研究空白</span><span>第 11 页 · 高亮原句</span></div></section>
+<div class="ev glass"><span><b>E01</b>　文献 A · 研究方法</span><span class="meta">第 4 页</span><span class="chip">已核对</span></div>
+<div class="ev glass"><span><b>E02</b>　文献 B · 核心发现</span><span class="meta">第 7 页</span><span class="chip">已核对</span></div>
+<div class="ev glass"><span><b>E03</b>　文献 C · 研究空白</span><span class="meta">第 11 页</span><span class="chip">待复核</span></div></section>
 <section class="glass"><h2>核心功能</h2><p class="sub">分析结果一站看全。</p><div class="grid">
 <div class="card glass"><h3>文献档案</h3><p>每篇文献一份档案，快速把握研究问题、方法与结论。</p></div>
 <div class="card glass"><h3>证据库</h3><p>提取文献原句，建立证据与页码的对应关系。</p></div>
